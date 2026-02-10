@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – AI HealthBot</title>
+  <style>
+    /* 🔹 Basic Styling */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+    nav.navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+    }
+    .nav-left h1 {
+      margin: 0;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+    .nav-btn {
+      margin-left: 5px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #fff;
+      color: #007bff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .nav-btn:hover {
+      background-color: #e6e6e6;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-right: 10px;
+      color: #333;
+    }
+    .user-avatar {
+      font-size: 1.5em;
+      color: #2ecc71;
+    }
+    .logout-btn {
+      background-color: #ff4d4d;
+      color: white;
+    }
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+
+    /* 🔹 About Section */
+    .about-section {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .about-section h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+    .about-section p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      margin-top: 40px;
+    }
+
+    /* 🔹 Google Translate Widget */
+    #google_translate_element {
+      display: none;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔹 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1>💬 AI HealthBot</h1>
+    </div>
+    <div class="nav-right">
+      <div id="user-profile" class="user-profile" style="display: none;">
+        <span id="user-avatar" class="user-avatar">👤</span>
+        <span id="user-name" class="user-name"></span>
+        <button id="logout-btn" class="nav-btn logout-btn">Logout</button>
+      </div>
+      <div id="default-nav">
+        <a href="login.html"><button class="nav-btn">Login</button></a>
+        <a href="sign.html"><button class="nav-btn">Sign up</button></a>
+      </div>
+      <button id="translate-toggle" class="nav-btn">🌐 Translate</button>
+      <a href="about.html"><button class="nav-btn" style="background:#0056b3;color:white;">About</button></a>
+      <a href="help.html"><button class="nav-btn">Help</button></a>
+    </div>
+  </nav>
+
+  <!-- 🔹 About Content -->
+  <div class="about-section">
+    <h2>About AI HealthBot</h2>
+    <p>AI HealthBot is an AI-driven public health care assistant designed to provide instant, reliable, and accessible health information to everyone.</p>
+    <p>Our mission is to help users understand diseases, symptoms, and prevention tips quickly while promoting healthy habits.</p>
+    <p>This project uses AI to analyze common health questions, offer basic first-aid advice, and suggest when to seek professional medical help.</p>
+    <p>⚠ <strong>Disclaimer:</strong> AI HealthBot is not a replacement for a doctor. Always consult a qualified medical professional for serious health issues.</p>
+  </div>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    <p>⚕ Stay safe. Stay healthy.</p>
+  </footer>
+
+  <div id="google_translate_element"></div>
+
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: 'en',
+          includedLanguages: 'en,hi,te,ta,ml,bn',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        },
+        'google_translate_element'
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Translate Widget
+      const toggleBtn = document.getElementById('translate-toggle');
+      const translateBox = document.getElementById('google_translate_element');
+      toggleBtn.addEventListener('click', () => {
+        translateBox.style.display =
+          translateBox.style.display === 'none' || translateBox.style.display === ''
+            ? 'block'
+            : 'none';
+      });
+
+      // Show profile if logged in
+      function showProfile(user) {
+        document.getElementById('user-profile').style.display = 'flex';
+        document.getElementById('default-nav').style.display = 'none';
+        document.getElementById('user-name').textContent = user.name || 'User';
+      }
+
+      let user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user && user.name) {
+        showProfile(user);
+      }
+
+      // Logout Logic
+      document.getElementById('logout-btn').onclick = function () {
+        localStorage.removeItem('currentUser');
+        document.getElementById('user-profile').style.display = 'none';
+        document.getElementById('default-nav').style.display = 'block';
+        location.reload();
+      };
+    });
+  </script>
+
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

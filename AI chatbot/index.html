@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Health Chatbot</title>
+  <link rel="stylesheet" href="style23.css">
+</head>
+<body>
+
+  <!-- 🔹 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1>💬 AI HealthBot</h1>
+    </div>
+    <div class="nav-right">
+      <div id="user-profile" class="user-profile" style="display: none;">
+        <span id="user-avatar" class="user-avatar">👤</span>
+        <span id="user-name" class="user-name"></span>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </div>
+
+      <div id="default-nav">
+        <a href="login.html"><button class="nav-btn">Login</button></a>
+        <a href="sign.html"><button class="nav-btn">Sign up</button></a>
+        <!-- 🌐 Translate Button inside Navbar -->
+        <button id="translate-toggle" class="nav-btn">🌐 Translate</button>
+      </div>
+      
+      <a href="about.html"><button class="nav-btn">About</button></a>
+      <a href="help.html"><button class="nav-btn">Help</button></a>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <!-- 🔹 Sidebar -->
+    <aside class="sidebar">
+      <h2>Recent Chats</h2>
+      <ul id="recent-chats"></ul>
+    </aside>
+
+    <!-- 🔹 Chat Section -->
+    <section class="chat-container">
+      <div class="chat-box" id="chat-box">
+        <div class="message bot-message">
+          Hello! I’m your AI health assistant. Ask me about any disease, symptoms, or prevention tips.
+        </div>
+      </div>
+      <div class="chat-input">
+        <input type="file" id="image-input" accept="image/*" hidden />
+        <button onclick="document.getElementById('image-input').click()">📷</button>
+        <input type="text" id="user-input" placeholder="Type your message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    <p>⚕ Stay safe. Stay healthy.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- 🌐 Google Translate Widget -->
+  <div id="google_translate_element"></div>
+
+  <style>
+    #google_translate_element {
+      display: none;
+      position: absolute;
+      top: 60px;  /* below navbar */
+      right: 20px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 9999;
+    }
+    .nav-btn {
+      margin-left: 5px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .nav-btn:hover {
+      background-color: #0056b3;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-right: 10px;
+      font-weight: 500;
+      color: #333;
+    }
+    .user-avatar {
+      font-size: 1.5em;
+      color: #2ecc71;
+      background: #eafaf1;
+      border-radius: 50%;
+      padding: 2px 7px;
+    }
+    .user-name {
+      font-size: 1.1em;
+      color: #1abc9c;
+    }
+    .logout-btn {
+      margin-left: 10px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #ff4d4d;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: 'en',
+          includedLanguages: 'en,hi,te,ta,ml,bn',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        },
+        'google_translate_element'
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Show/hide Google Translate widget
+      const toggleBtn = document.getElementById('translate-toggle');
+      const translateBox = document.getElementById('google_translate_element');
+      toggleBtn.addEventListener('click', () => {
+        translateBox.style.display =
+          translateBox.style.display === 'none' || translateBox.style.display === ''
+            ? 'block'
+            : 'none';
+      });
+
+      // Profile logic
+      function showProfile(user) {
+        document.getElementById('user-profile').style.display = 'flex';
+        document.getElementById('default-nav').style.display = 'none';
+        document.getElementById('user-name').textContent = user.name || 'User';
+      }
+
+      // Check localStorage for user profile (simulate login)
+      let user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user && user.name) {
+        showProfile(user);
+      }
+
+      // Logout
+      document.getElementById('logout-btn').onclick = function() {
+        localStorage.removeItem('currentUser');
+        document.getElementById('user-profile').style.display = 'none';
+        document.getElementById('default-nav').style.display = 'block';
+        location.reload();
+      };
+    });
+  </script>
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+  </script>
+</body>
+</html>
